@@ -1,25 +1,9 @@
-# Detecting Credit Card Fraud With Fewer False Alarms
+# Credit card fraud detection, I 310D Group 1
 
-I 310D Group 1 final project (UT Austin, Fall 2026).
+Latest score (nikhil) - XGBoost, 85.5% accuracy, 0.082 precision, 0.588 recall, 0.145 F1
 
-## Data
-Kaggle "Credit Card Fraud Detection Dataset 2026" (mohankrishnathalla), 100k synthetic transactions, about 2% fraud.
-The CSV is not committed. Download it with:
+Using the Kaggle credit card fraud dataset from 2026 (100k transactions, about 2% fraud). I split by time, so the model trains on the earlier months and gets tested on the latest ones, and I compared a never-fraud baseline, logistic regression and XGBoost. Accuracy by itself doesn't mean much here since never flagging anything already gets 97.9%, so I'm mostly looking at recall and false alarms.
 
-    kaggle datasets download -d mohankrishnathalla/credit-card-fraud-detection-dataset-2026 --unzip
+The CSV isn't in the repo, you can download it with `kaggle datasets download -d mohankrishnathalla/credit-card-fraud-detection-dataset-2026 --unzip` and drop it next to the script. Then `python fraud_model.py`.
 
-and put `credit_card_fraud_detection_2026.csv` next to `fraud_model.py`.
-
-## Method
-- Time-based split: train on earlier months, test on the latest 20%.
-- ID columns and the other target columns (`fraud_type`, `fraud_amount_lost`) dropped to avoid leakage.
-- Class weights for imbalance, no resampling.
-- Models: never-fraud baseline, logistic regression, XGBoost.
-- Metrics: precision, recall, F1, PR-AUC, plus flag rate and recall by gender and age band (fairness check).
-
-## Run
-    pip install pandas scikit-learn xgboost
-    python fraud_model.py
-
-## Team
-Nikhil Kadiyala, Vihaan Potluri, Vaideeshwar Sivasubramanian
+Team: Nikhil, Vihaan, Vaideesh
