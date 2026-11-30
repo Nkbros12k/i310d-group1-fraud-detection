@@ -24,8 +24,8 @@ AGE_LABELS = ["<30", "30-44", "45-59", "60+"]
 XGB_PARAMS = dict(n_estimators=600, max_depth=2, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8, min_child_weight=5)
 
 
-def load_data(path=CSV):
-    df = pd.read_csv(path, parse_dates=[TIME_COL])
+def load_data():
+    df = pd.read_csv(CSV, parse_dates=[TIME_COL])
     df["browser"] = df["browser"].fillna("None")
     return df.sort_values(TIME_COL, kind="stable").reset_index(drop=True)
 
@@ -130,8 +130,9 @@ def run(df):
 
 
 def report_setting(label, test, pipe, threshold):
-    pred = (scores(pipe, test) >= threshold).astype(int)
-    print_metrics(label, threshold, evaluate(test[TARGET].to_numpy(), scores(pipe, test), threshold))
+    score = scores(pipe, test)
+    pred = (score >= threshold).astype(int)
+    print_metrics(label, threshold, evaluate(test[TARGET].to_numpy(), score, threshold))
     print("Cost view on the test months:")
     for key, value in cost_view(test, pred).items():
         print(f"  {key}: {value:,.2f}" if isinstance(value, float) else f"  {key}: {value:,}")
