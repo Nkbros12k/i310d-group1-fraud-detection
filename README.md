@@ -10,6 +10,6 @@
 | False alarms | 2,728 | 1,456 | -47% |
 | Recall | 0.588 | 0.501 | -15% |
 
-Using the 2026 Kaggle credit card fraud dataset (100k transactions, about 2% fraud) to compare a never-fraud baseline, logistic regression and XGBoost. Download it with `kaggle datasets download -d mohankrishnathalla/credit-card-fraud-detection-dataset-2026 --unzip`, put the CSV next to the script, then run `python fraud_model.py` and `python -m pytest -q`.
+Using the 2026 Kaggle credit card fraud dataset (100k transactions, about 2% fraud) to compare a never-fraud baseline, logistic regression and XGBoost. Download it with `kaggle datasets download -d mohankrishnathalla/credit-card-fraud-detection-dataset-2026 --unzip`, put the CSV next to the script, run `pip install -r requirements.txt` (Python 3.11+), then run `python fraud_model.py` and `python -m pytest -q`.
 
 Team: Nikhil, Vihaan, Vaideesh
